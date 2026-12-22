@@ -12,7 +12,7 @@ Native Linux overlay mod for **PengVIn** (ABI v1.4+) showing accurate **RICO** v
 ## Features
 
 - **Live capability & damage awareness:** Queries the current vehicle for convertible roof, nitrous, doors, seats, and lights — hides unavailable controls (optional) and flags damaged/broken indicators in red.
-- **Direct headlight cycling:** Dedicated rebindable `Cycle Headlights` hotkey (default `O`) that cycles Off → Low → High directly.
+- **Optional direct headlight cycling:** Dedicated `Cycle Headlights` action (Off → Low → High) that is **unbound by default** so it never clashes with PengVIn's built-in `O` bind or other mods; bind it in **Pause → Settings → PengVIn → Mods** if you want forced daytime/direct cycling.
 - **Auto-hides in menus:** Automatically hides during Pause/Settings menus so the overlay never clashes with UI screens.
 
 ## Installation (PengVIn Launcher)
@@ -24,8 +24,9 @@ Native Linux overlay mod for **PengVIn** (ABI v1.4+) showing accurate **RICO** v
 ## Controls
 
 - **`F7`** (rebindable in **Pause → Settings → PengVIn → Mods**): Cycle `2D HUD → 3D Car → Wheel HUD (Large) → Off`.
-- **`O`** (rebindable): Cycle Headlights directly (`Off → Low → High`).
+- **`Cycle Headlights`** (unbound by default; bind in **Mods** settings if desired): Directly cycles Off → Low → High.
 - Auto-shows only while inside a vehicle (override with **Always show** in the Mods tab).
+- Displayed key labels reflect PengVIn's default RICO keybinds.
 
 ## Keybind Reference
 

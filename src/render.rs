@@ -610,7 +610,7 @@ fn draw_card_layout(
     };
     let broken_n = status.broken_count(caps);
 
-    // Soft drop shadow + native GTA VI matte-glass rounded panel.
+    // Soft drop shadow + native matte-glass rounded panel.
     s.rect(x, y + 3.0 * u, w, h, [0.0, 0.0, 0.0, 0.34 * alpha], 13.0 * u);
     s.rect(x, y, w, h, [0.05, 0.06, 0.08, if trigger.is_some() { 0.86 } else { 0.78 } * alpha], 12.0 * u);
     // Subtle top-edge glass sheen gradient.

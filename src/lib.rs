@@ -1,4 +1,4 @@
-//! GTA-style Vehicle Controls HUD & diegetic 3D car callouts for PengVIn (ABI v1.4).
+//! Native Vehicle Controls HUD & diegetic 3D car callouts for PengVIn (ABI v1.4).
 //!
 //! Queries live vehicle capabilities (convertible roof, nitrous, doors, seats, radio),
 //! crash damage (broken headlights, blinkers, driver door, stuck roof), active states,
@@ -14,7 +14,7 @@ use std::sync::atomic::{AtomicBool, AtomicU32, AtomicU64, Ordering};
 
 use pengvin_mod::actions::{ActionId, KeyChord};
 use pengvin_mod::config::ConfigId;
-use pengvin_mod::input::{VK_F7, VK_O};
+use pengvin_mod::input::VK_F7;
 use pengvin_mod::overlay::Overlay;
 use pengvin_mod::{Host, LogLevel, NativeMod, declare_mod};
 
@@ -74,7 +74,11 @@ impl NativeMod for VehicleControlsMod {
         let base = host.title_base();
         host.log(
             LogLevel::Info,
-            "vehicle-controls v0.6.1 initialized (F7 cycles mode, O cycles headlights)",
+            concat!(
+                "vehicle-controls v",
+                env!("CARGO_PKG_VERSION"),
+                " initialized (F7 cycles mode)"
+            ),
         );
         Ok(Self {
             host,
@@ -215,9 +219,10 @@ impl NativeMod for VehicleControlsMod {
         let hl_id = host
             .actions()
             .action("cycle_headlights", "Cycle Headlights")
-            .description("Directly cycles vehicle headlights (Off -> Low -> High). Rebindable here.")
-            .default_key(KeyChord::new(VK_O, 0))
-            .consume(false)
+            .description(
+                "Optional direct headlight cycler (Off -> Low -> High). Unbound by default to avoid clashing with PengVIn's built-in O bind; bind here if desired.",
+            )
+            .consume(true)
             .on_trigger(on_cycle_headlights, user)
             .ok_or_else(|| "failed to register 'cycle_headlights' action".to_owned())?;
         self.headlight_action_id.store(hl_id, Ordering::Release);
