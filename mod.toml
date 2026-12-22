@@ -1,0 +1,7 @@
+name = "Vehicle Controls"
+version = "0.6.1"
+author = "Local"
+description = "GTA-style vehicle controls HUD and diegetic 3D car callouts with live capability & damage status (F7 to cycle)."
+library = "libvehicle_controls.so"
+enabled = true
+abi = "1.4"
