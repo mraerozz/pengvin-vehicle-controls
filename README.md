@@ -1,5 +1,7 @@
 # Vehicle Controls
 
+> **PengVIn (Linux) Only:** This is a native Linux `.so` mod built specifically for **PengVIn** (`0.3.0` / `0.3.1+`, ABI v1.4+) targeting title build **`1.0.2.1`**. Other ports, Windows runners, and title builds are **not supported or tested**.
+
 Native Linux overlay mod for **PengVIn** (ABI v1.4+) showing accurate **RICO** vehicle keybinds with live vehicle capability & damage detection in three layouts:
 
 - **2D HUD:** Native matte translucent controls card anchored beside the minimap (configurable corner).
